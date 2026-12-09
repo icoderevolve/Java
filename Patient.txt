@@ -1,0 +1,51 @@
+Patient.java
+import java.util.*;
+import java.io.*;
+
+class InvalidAgeException extends Exception{
+    InvalidAgeException(String msg){
+        super(msg);
+    }
+}
+
+class Patient{
+    public static void main(String[] args)throws Exception{
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the number of Students : ");
+        int n=sc.nextInt();
+
+        FileWriter w=new FileWriter("patients.txt");
+
+        for(int i=0;i<n;i++){
+            System.out.println("Enter the name of Patient: ");
+            String name=sc.next();
+
+            System.out.println("Enter the age : ");
+            int age=sc.nextInt();
+
+            try{
+                if(age<0 || age>120){
+                    throw new InvalidAgeException("Invalid Age");
+                }
+                else{
+                    w.write(name+"    "+age+"\n");
+                }
+            }
+            catch(InvalidAgeException e){
+                System.out.println(e);
+            }
+        }
+
+        w.close();
+
+        File file=new File("patients.txt");
+        Scanner f=new Scanner(file);
+
+        while(f.hasNextLine()){
+            System.out.println(f.nextLine());
+        }
+
+        f.close();
+        sc.close();
+    }
+}
