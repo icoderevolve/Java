@@ -1,0 +1,79 @@
+//Vehicle.java
+
+import java.util.*;
+interface Rentable{
+    double calculateRent(int hours);
+}
+class Vehicle implements Rentable{
+    int rates;
+    Vehicle(int rates){
+        this.rates=rates;
+    }
+
+    public double calculateRent(int hours){
+        return hours*rates;
+    }
+
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the name of the Customer : ");
+        String name=sc.next();
+
+        System.out.println("1. Car ");
+        System.out.println("2. Bike ");
+        System.out.println("3. Truck ");
+        System.out.println("Enter the Choic : ");
+        int choice=sc.nextInt();
+
+        System.out.println("Enter the number of Hours : ");
+        int hours=sc.nextInt();
+
+        Vehicle v;
+
+        if(choice==1){
+            v=new Car();
+        }
+        else if(choice==2){
+            v=new Bike();
+        }
+        else if(choice==3){
+            v=new Truck();
+        }
+        else{
+            System.out.println("Invalid vehicle choice!");
+            sc.close();
+            return;
+        }
+
+        if(hours<=0){
+            System.out.println("Invalid rental hours!");
+            sc.close();
+            return;
+        }
+
+        double rent=v.calculateRent(hours);
+        System.out.println("The Receipt");
+        System.out.println("Name of the Custorme: "+name);
+        System.out.println("Vechile Type : "+v.getClass().getSimpleName());
+        System.out.println("Number of Hours : "+hours);
+        System.out.println("-------------------------");
+        System.out.println("Total Rent: "+rent);
+        sc.close();
+    }
+}
+
+class Car extends Vehicle{
+    Car(){
+        super(200);
+    }
+}
+class Bike extends Vehicle{
+    Bike(){
+        super(100);
+    }
+}
+class Truck extends Vehicle{
+    Truck(){
+        super(500);
+    }
+}
