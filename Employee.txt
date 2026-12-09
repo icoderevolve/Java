@@ -1,0 +1,46 @@
+//Employee.java
+
+import java.util.*;
+import java.util.stream.*;
+
+class Employee {
+    String name;
+    String dept;
+    double salary;
+
+    Employee(String name, String dept, double salary) {
+        this.name = name;
+        this.dept = dept;
+        this.salary = salary;
+    }
+
+    public static void main(String[] args) {
+        List<Employee> e = new ArrayList<>();
+
+        e.add(new Employee("Tejas", "IT", 50000));
+        e.add(new Employee("amit", "IT", 60000));
+        e.add(new Employee("Raju", "HR", 90000));
+
+        System.out.println(e.stream().collect(
+            Collectors.groupingBy(emp -> emp.dept,
+                Collectors.averagingDouble(emp -> emp.salary)
+            )
+        ));
+
+        Map<String, Long> count = e.stream().collect(
+            Collectors.groupingBy(emp -> emp.dept, Collectors.counting())
+        );
+
+        System.out.println("Highest: " +
+            Collections.max(count.entrySet(),
+                Map.Entry.comparingByValue()).getKey());
+
+        System.out.println("Lowest: " +
+            Collections.min(count.entrySet(),
+                Map.Entry.comparingByValue()).getKey());
+
+        e.stream()
+            .filter(emp -> emp.salary > 50000)
+            .forEach(emp -> System.out.println(emp.name));
+    }
+}
