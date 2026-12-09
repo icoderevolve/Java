@@ -1,0 +1,72 @@
+//Student.java
+import java.util.*;
+class Student{
+    String name;
+    char grade;
+    int total=0;
+    double avg;
+
+    static Scanner sc=new Scanner(System.in);
+
+    Student(int noOfSubjects){
+        System.out.println("Enter the name of Students");
+        name=sc.next();
+
+        for(int i=0;i<noOfSubjects;i++){
+            System.out.println("Enter the subject Marks : ");
+            total=total+sc.nextInt();
+        }
+
+        avg=(double)total/noOfSubjects;
+
+        if(avg>=75){
+            grade='A';
+        }
+        else if(avg>=50){
+            grade='B';
+        }
+        else{
+            grade='C';
+        }
+    }
+
+    public static void main(String[] args){
+        System.out.println("Enter the number of students: ");
+        int n=sc.nextInt();
+
+        System.out.println("Enter the number of subjects ");
+        int subs=sc.nextInt();
+
+        Student[] st =new Student[n];
+
+        for(int i=0;i<n;i++){
+            System.out.println("Enter the marks of each subject :");
+            st[i]=new Student(subs);
+        }
+
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                if(st[i].total<st[j].total){
+                    Student temp=st[i];
+                    st[i]=st[j];
+                    st[j]=temp;
+                }
+            }
+        }
+
+        System.out.println("Student Results");
+
+        for(int i=0;i<n;i++){
+            Student x=st[i];
+
+            System.out.println("Rank: "+(i+1));
+            System.out.println("Name: "+x.name);
+            System.out.println("Total: "+x.total);
+            System.out.println("Average: "+x.avg);
+            System.out.println("Grade: "+x.grade);
+            System.out.println("----------------------");
+        }
+
+        sc.close();
+    }
+}
