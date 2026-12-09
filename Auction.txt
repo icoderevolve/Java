@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 class Auction {
-    static ConcurrentSkipListMap<Integer, String> b = new ConcurrentSkipListMap<>();
+    static ConcurrentSkipListMap<Integer, CopyOnWriteArrayList<String>> b = new ConcurrentSkipListMap<>();
 
     public static void main(String[] args) throws Exception {
         Scanner s = new Scanner(System.in);
@@ -26,7 +26,8 @@ class Auction {
                     ex.submit(() -> {
                         int a = ThreadLocalRandom.current().nextInt(100, 1000);
 
-                        b.put(a, "Bidder" + n + " " + java.time.LocalTime.now());
+                        String log = "Bidder" + n + " " + java.time.LocalTime.now();
+                        b.computeIfAbsent(a, k -> new CopyOnWriteArrayList<>()).add(log);
 
                         System.out.println("Bidder" + n + " bids " + a);
                     });
@@ -37,12 +38,19 @@ class Auction {
             }
 
             if (c == 2) {
-                for (int i : b.keySet())
-                    System.out.println(i + " " + b.get(i));
+                for (Map.Entry<Integer, CopyOnWriteArrayList<String>> entry : b.entrySet()) {
+                    for (String log : entry.getValue())
+                        System.out.println(entry.getKey() + " " + log);
+                }
             }
 
             if (c == 3) {
-                System.out.println("Winner: " + b.lastEntry());
+                if (b.isEmpty()) {
+                    System.out.println("No bids yet!");
+                } else {
+                    System.out.println("Winning Bid: " + b.lastKey());
+                    System.out.println("Winner: " + b.lastEntry().getValue());
+                }
             }
         }
     }

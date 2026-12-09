@@ -59,7 +59,7 @@ class Movie {
                     boolean found = false;
 
                     for (int j = 0; j < l.size(); j++) {
-                        if (l.get(i).genre.equals(l.get(j).genre) &&
+                        if (l.get(i).genre.equalsIgnoreCase(l.get(j).genre) &&
                             l.get(j).rating > l.get(i).rating)
                             found = true;
                     }
