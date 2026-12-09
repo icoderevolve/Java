@@ -1,0 +1,77 @@
+//Bank.java
+
+import java.util.*;
+
+class Bank {
+    static int bal;
+    static boolean sy;
+
+    static void deposit(int a) {
+        if (sy) {
+            synchronized (Bank.class) {
+                bal += a;
+            }
+        } else {
+            bal += a;
+        }
+    }
+
+    static void withdraw(int a) {
+        if (sy) {
+            synchronized (Bank.class) {
+                bal -= a;
+            }
+        } else {
+            bal -= a;
+        }
+    }
+
+    static void run(boolean s) throws Exception {
+        bal = 1000;
+        sy = s;
+
+        Thread[] t = new Thread[4];
+
+        for (int i = 0; i < 4; i++) {
+            int k = i;
+
+            t[i] = new Thread(() -> {
+                for (int j = 0; j < 10000; j++) {
+                    if (k < 2)
+                        deposit(10);
+                    else
+                        withdraw(5);
+                }
+            });
+
+            t[i].start();
+        }
+
+        for (int i = 0; i < 4; i++)
+            t[i].join();
+
+        System.out.println("Final Balance: " + bal);
+    }
+
+    public static void main(String[] args) throws Exception {
+        Scanner s = new Scanner(System.in);
+
+        int c = 0;
+
+        while (c != 4) {
+            System.out.println("1 Without Sync 2 With Sync 3 Compare 4 Exit");
+            c = s.nextInt();
+
+            if (c == 1)
+                run(false);
+
+            if (c == 2)
+                run(true);
+
+            if (c == 3) {
+                run(false);
+                run(true);
+            }
+        }
+    }
+}
