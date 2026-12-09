@@ -1,0 +1,49 @@
+//Auction.java
+
+import java.util.*;
+import java.util.concurrent.*;
+
+class Auction {
+    static ConcurrentSkipListMap<Integer, String> b = new ConcurrentSkipListMap<>();
+
+    public static void main(String[] args) throws Exception {
+        Scanner s = new Scanner(System.in);
+
+        int c = 0;
+
+        while (c != 4) {
+            System.out.println("1 Run 2 Log 3 Winner 4 Exit");
+            c = s.nextInt();
+
+            if (c == 1) {
+                b.clear();
+
+                ExecutorService ex = Executors.newFixedThreadPool(3);
+
+                for (int i = 1; i <= 5; i++) {
+                    int n = i;
+
+                    ex.submit(() -> {
+                        int a = ThreadLocalRandom.current().nextInt(100, 1000);
+
+                        b.put(a, "Bidder" + n + " " + java.time.LocalTime.now());
+
+                        System.out.println("Bidder" + n + " bids " + a);
+                    });
+                }
+
+                ex.shutdown();
+                ex.awaitTermination(5, TimeUnit.SECONDS);
+            }
+
+            if (c == 2) {
+                for (int i : b.keySet())
+                    System.out.println(i + " " + b.get(i));
+            }
+
+            if (c == 3) {
+                System.out.println("Winner: " + b.lastEntry());
+            }
+        }
+    }
+}
