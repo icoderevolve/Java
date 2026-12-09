@@ -1,0 +1,79 @@
+//Main.java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        double[] days = new double[7];
+        double[] cat = new double[3];
+
+        String[] name = {"Food", "Travel", "Shopping"};
+
+        int ch;
+
+        do {
+            System.out.println("\n1. Add Expense");
+            System.out.println("2. Get Report");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+
+            ch = sc.nextInt();
+
+            if (ch == 1) {
+
+                System.out.print("Enter Day (1-7): ");
+                int d = sc.nextInt();
+
+                System.out.print("Enter Category (1-Food, 2-Travel, 3-Shopping): ");
+                int c = sc.nextInt();
+
+                System.out.print("Enter Amount: ");
+                double amt = sc.nextDouble();
+
+                if (d >= 1 && d <= 7 && c >= 1 && c <= 3 && amt >= 0) {
+                    days[d - 1] += amt;
+                    cat[c - 1] += amt;
+                    System.out.println("Expense Added Successfully!");
+                } else {
+                    System.out.println("Invalid Input!");
+                }
+            }
+
+            else if (ch == 2) {
+
+                int max = 0;
+                int min = 0;
+
+                System.out.println("\n-------- Expense Details --------");
+
+                for (int i = 0; i < 3; i++) {
+                    System.out.println(name[i] + " ----> " + cat[i]);
+                }
+
+                for (int i = 1; i < 7; i++) {
+
+                    if (days[i] > days[max]) {
+                        max = i;
+                    }
+
+                    if (days[i] < days[min]) {
+                        min = i;
+                    }
+                }
+
+                System.out.println("Highest Spending Day: " + (max + 1));
+                System.out.println("Lowest Spending Day: " + (min + 1));
+            }
+
+            else if (ch != 3) {
+                System.out.println("Invalid Choice!");
+            }
+
+        } while (ch != 3);
+
+        System.out.println("Exiting...");
+        sc.close();
+    }
+}
