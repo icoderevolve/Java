@@ -1,0 +1,78 @@
+//Item.java
+
+import java.util.*;
+
+class Item {
+    int id, qty;
+    String name;
+    double price;
+
+    Item(int id, String name, int qty, double price) {
+        this.id = id;
+        this.name = name;
+        this.qty = qty;
+        this.price = price;
+    }
+
+    public String toString() {
+        return id + " " + name + " " + qty + " " + price;
+    }
+
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        ArrayList<Item> l = new ArrayList<>();
+
+        int c = 1;
+
+        while (c != 0) {
+            System.out.println("1 Add 2 Update 3 Delete 4 SortPrice 5 SortQty 6 Search 7 Show 0 Exit");
+            c = s.nextInt();
+
+            if (c == 1) {
+                System.out.println("Enter id name qty price:");
+                l.add(new Item(s.nextInt(), s.next(), s.nextInt(), s.nextDouble()));
+            }
+
+            if (c == 2) {
+                System.out.println("Enter id and new qty:");
+                int id = s.nextInt();
+                int qty = s.nextInt();
+
+                for (Item i : l)
+                    if (i.id == id)
+                        i.qty = qty;
+            }
+
+            if (c == 3) {
+                System.out.println("Enter id:");
+                int id = s.nextInt();
+
+                for (int i = 0; i < l.size(); i++)
+                    if (l.get(i).id == id)
+                        l.remove(i);
+            }
+
+            if (c == 4) {
+                l.sort(Comparator.comparingDouble(i -> i.price));
+                System.out.println(l);
+            }
+
+            if (c == 5) {
+                l.sort(Comparator.comparingInt(i -> i.qty));
+                System.out.println(l);
+            }
+
+            if (c == 6) {
+                System.out.println("Enter name:");
+                String name = s.next();
+
+                for (Item i : l)
+                    if (i.name.equals(name))
+                        System.out.println(i);
+            }
+
+            if (c == 7)
+                System.out.println(l);
+        }
+    }
+}
